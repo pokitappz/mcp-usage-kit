@@ -22,7 +22,15 @@ db-urls = ["https://github.com/rustsec/advisory-db"]
 # A yanked crate is a supply-chain signal in its own right, so it fails here even
 # when no advisory has been filed against it.
 yanked = "deny"
-ignore = []
+# Each entry is scoped to one advisory id, with the reason it cannot be fixed
+# here. Mirror any change in `.cargo/audit.toml`, which `cargo audit` reads.
+ignore = [
+    # chrono is unmaintained. It is reached only through rmcp (and schemars,
+    # which rmcp enables), and rmcp is a dev-dependency of mcp-usage-kit for
+    # the integration suite, so no published crate or binary links it. Remove
+    # this once the rmcp floor moves to a release that lets chrono be turned off.
+    { id = "RUSTSEC-2026-0543", reason = "unmaintained, dev-only via rmcp" },
+]
 
 [licenses]
 # The complete set required to satisfy every SPDX expression in the tree. Each

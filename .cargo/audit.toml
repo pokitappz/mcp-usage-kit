@@ -1,0 +1,6 @@
+# Read by `cargo audit`. Keep in step with `[advisories] ignore` in deny.toml,
+# which carries the full reason for each entry.
+[advisories]
+ignore = [
+    "RUSTSEC-2026-0543", # chrono unmaintained; dev-only, via rmcp
+]
