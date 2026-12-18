@@ -213,7 +213,7 @@ cargo test --workspace --all-targets --all-features
 cargo bench -p mcp-usage-tower --bench classification
 ```
 
-The integration suite wraps a real `rmcp` 3.1 Streamable HTTP service and
+The integration suite wraps a real `rmcp` 3.9 Streamable HTTP service and
 asserts that the configured tool units reach the billing exporter.
 
 ## License

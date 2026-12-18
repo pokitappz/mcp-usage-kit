@@ -54,6 +54,13 @@ curl -s -X POST -H 'Content-Type: application/json' \
 **307 packages, zero advisories.** No package in the tree has a known
 vulnerability, and none is yanked.
 
+> **Update, 2026-12-18 (v0.6.1).** Advisories published after this audit were
+> found in `serde_json`, `tokio`, `ctutils`, `url` and the `rmcp` development
+> dependency, along with yanked `serde`, `tokio` and `pin-project-lite` releases.
+> All of them were fixed in 0.6.1. See the 0.6.1 changelog entry for details.
+> One exception remains, `chrono` (unmaintained). It is ignored by id because it
+> is reached only through `rmcp`, which is used only in development.
+
 Provenance and licensing are equally clean:
 
 - All 302 third-party packages resolve from `https://github.com/rust-lang/crates.io-index`.

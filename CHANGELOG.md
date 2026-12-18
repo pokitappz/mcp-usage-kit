@@ -5,6 +5,41 @@ All notable changes to this project will be documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.1] - 2026-12-18
+
+A security release that moves every crate off dependency versions with
+published RustSec advisories. No public API changed, and the minimum supported
+Rust version stays at 1.94.
+
+### Security
+
+- `serde_json` is now required at 1.0.157 or later (was 1.0.154). This fixes
+  RUSTSEC-2026-0650, a stack overflow when parsing a `Value` from untrusted
+  input, which every crate does on request and response bodies, plus
+  RUSTSEC-2026-0649 and RUSTSEC-2026-0659. The Python binding and the fuzz
+  harness now require it too.
+- `tokio` is now required at 1.54.1 or later. 1.54.0 is yanked and has a race in
+  `tokio::time::Interval` (RUSTSEC-2026-0384). The sidecar's control-plane
+  refresh loop runs on one.
+- The sidecar's locked `ctutils` moved to 0.4.9, fixing non-constant-time mask
+  generation and `u128` comparisons (RUSTSEC-2026-0385). It is reached through
+  `digest` from `hmac`, which verifies payment challenge ids.
+- The locked `url` moved to 2.5.9, fixing a stack overflow in `Url::origin()`
+  (RUSTSEC-2026-0592). It is reached through `redis` and `sqlx`.
+
+### Changed
+
+- `serde` is now required at 1.0.230, because 1.0.229 has been yanked. The
+  locked `pin-project-lite` (0.2.17, yanked) and `rustix` (1.1.5, unsound
+  according to RUSTSEC-2026-0486, development-only via `proptest`) were also
+  updated.
+- The `rmcp` development dependency is now required at 3.9.0, which fixes
+  RUSTSEC-2026-0462 in its Streamable HTTP client. Only the integration suite
+  uses `rmcp`, so no published crate was affected.
+- `chrono`'s unmaintained advisory (RUSTSEC-2026-0543) is ignored, by id, in
+  `deny.toml` and `.cargo/audit.toml`. It is reached only through the `rmcp`
+  development dependency.
+
 ## [0.6.0] - 2026-10-21
 
 A security release for the `mcp-usage-edge` sidecar, with dependency updates
